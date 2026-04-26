@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Talks Event Schedule</title>
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #f8f9fa;
+            --text-color: #333;
+            --border-color: #ddd;
+            --card-bg: #fff;
+            --break-bg: #e9ecef;
+            --highlight-bg: #fff3cd;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        .search-container {
+            margin-bottom: 20px;
+            padding: 20px;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-container input[type="text"] {
+            flex-grow: 1;
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .search-container button {
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .search-container button:hover {
+            background-color: #004494;
+        }
+
+        .schedule {
+            display: grid;
+            gap: 20px;
+        }
+
+        .talk-card, .break-card {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .talk-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .talk-card.highlight {
+            background-color: var(--highlight-bg);
+            border: 1px solid #ffeeba;
+        }
+
+        .talk-card h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            font-size: 1.5rem;
+        }
+
+        .talk-card p {
+            margin: 5px 0;
+        }
+
+        .talk-card .speakers, .talk-card .category {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .talk-card .category span {
+            display: inline-block;
+            background-color: #e0e0e0;
+            padding: 3px 8px;
+            border-radius: 12px;
+            margin-right: 5px;
+            margin-bottom: 5px;
+            font-size: 0.8rem;
+            color: #444;
+        }
+
+        .break-card {
+            background-color: var(--break-bg);
+            border: 1px dashed var(--border-color);
+            text-align: center;
+        }
+
+        .break-card h3 {
+            color: #6c757d;
+            margin-top: 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            .search-container {
+                flex-direction: column;
+            }
+            .search-container button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Tech Talks Day</h1>
+            <p>April 26, 2026 - A day of inspiring technical talks</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="search-container">
+            <input type="text" id="categorySearch" placeholder="Search by category (e.g., Frontend, Cloud)">
+            <button id="searchButton">Search</button>
+        </div>
+
+        <section class="schedule" id="scheduleContainer">
+            <!-- Schedule items will be loaded here by JavaScript -->
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Tech Talks Event. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const talksData = [
+            {
+                time: "10:00 AM - 11:00 AM",
+                type: "talk",
+                title: "Introduction to Serverless Architectures",
+                speakers: ["Alice Johnson"],
+                category: ["Cloud", "Backend"],
+                description: "An overview of serverless computing, its benefits, and common use cases."
+            },
+            {
+                time: "11:10 AM - 12:10 PM",
+                type: "talk",
+                title: "Advanced CSS Techniques for Responsive Design",
+                speakers: ["Bob Williams", "Charlie Davis"],
+                category: ["Frontend", "Design"],
+                description: "Dive deep into modern CSS features like Grid, Flexbox, and custom properties to build truly responsive UIs."
+            },
+            {
+                time: "12:20 PM - 01:20 PM",
+                type: "talk",
+                title: "Demystifying WebAssembly: A Practical Guide",
+                speakers: ["Diana Miller"],
+                category: ["Web", "Performance", "Frontend"],
+                description: "Explore how WebAssembly brings near-native performance to web applications and how to get started."
+            },
+            {
+                time: "01:20 PM - 02:20 PM",
+                type: "break",
+                title: "Lunch Break",
+                description: "Enjoy a delicious lunch and network with fellow attendees."
+            },
+            {
+                time: "02:20 PM - 03:20 PM",
+                type: "talk",
+                title: "Securing Node.js Applications: Best Practices",
+                speakers: ["Eve Brown"],
+                category: ["Backend", "Security", "Node.js"],
+                description: "Learn essential security practices to protect your Node.js applications from common vulnerabilities."
+            },
+            {
+                time: "03:30 PM - 04:30 PM",
+                type: "talk",
+                title: "The Future of JavaScript: ECMAScript 2026 and Beyond",
+                speakers: ["Frank White"],
+                category: ["JavaScript", "Frontend", "Future"],
+                description: "A look at upcoming features and proposals for the JavaScript language."
+            },
+            {
+                time: "04:40 PM - 05:40 PM",
+                type: "talk",
+                title: "Containerizing Your Applications with Docker and Kubernetes",
+                speakers: ["Grace Green", "Henry Black"],
+                category: ["DevOps", "Cloud", "Backend"],
+                description: "A hands-on session on packaging and deploying applications using Docker and Kubernetes."
+            }
+        ];
+
+        function renderSchedule(filterCategory = '') {
+            const scheduleContainer = document.getElementById('scheduleContainer');
+            scheduleContainer.innerHTML = ''; // Clear previous entries
+
+            talksData.forEach(item => {
+                let isHighlighted = false;
+                if (filterCategory && item.type === 'talk') {
+                    // Check if any category keyword matches the filter (case-insensitive partial match)
+                    isHighlighted = item.category.some(cat => 
+                        cat.toLowerCase().includes(filterCategory.toLowerCase())
+                    );
+                }
+                
+                const card = document.createElement('div');
+                card.classList.add(item.type === 'talk' ? 'talk-card' : 'break-card');
+                if (isHighlighted) {
+                    card.classList.add('highlight');
+                }
+
+                if (item.type === 'talk') {
+                    card.innerHTML = `
+                        <p class="time">${item.time}</p>
+                        <h3>${item.title}</h3>
+                        <p class="speakers">Speakers: ${item.speakers.join(' & ')}</p>
+                        <p class="category">Category: 
+                            ${item.category.map(cat => `<span>${cat}</span>`).join('')}
+                        </p>
+                        <p class="description">${item.description}</p>
+                    `;
+                } else { // break
+                    card.innerHTML = `
+                        <p class="time">${item.time}</p>
+                        <h3>${item.title}</h3>
+                        <p class="description">${item.description}</p>
+                    `;
+                }
+                scheduleContainer.appendChild(card);
+            });
+        }
+
+        // Initial render on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSchedule();
+
+            const searchInput = document.getElementById('categorySearch');
+            const searchButton = document.getElementById('searchButton');
+
+            searchButton.addEventListener('click', () => {
+                const category = searchInput.value.trim();
+                renderSchedule(category);
+            });
+
+            searchInput.addEventListener('keyup', (event) => {
+                if (event.key === 'Enter') {
+                    const category = searchInput.value.trim();
+                    renderSchedule(category);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

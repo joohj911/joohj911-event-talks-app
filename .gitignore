@@ -1,0 +1,22 @@
+# Node.js
+/node_modules
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.venv
+venv/
+env/
+
+# Editor/OS
+.DS_Store
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+.web_app_temp/
